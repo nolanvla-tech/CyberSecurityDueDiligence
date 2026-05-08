@@ -83,7 +83,7 @@ No secrets are hardcoded in the application.
 
 1. Push this project to GitHub.
 2. In Render, create a new Blueprint from the repository.
-3. Render reads `render.yaml`, creates the web service and PostgreSQL database, and injects `DATABASE_URL`.
+3. Render reads `render.yaml`, creates the web service and PostgreSQL database, pins Python with `PYTHON_VERSION=3.11.9`, and injects `DATABASE_URL`.
 4. The build runs `bash build.sh`, which installs dependencies, collects static files, applies migrations, and seeds the NIST CSF question bank.
 5. The service starts with `gunicorn cyberduediligence.wsgi`.
 
