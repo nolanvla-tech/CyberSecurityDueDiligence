@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Comparison | CyberDueDiligence{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow-dark">Portfolio Analysis</p>
+    <h1>Assessment Comparison</h1>
+  </div>
+  <a class="btn btn-outline-primary" href="{% url 'reports:compare' %}">Change Selection</a>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body">
+    <canvas id="compareChart" height="120"></canvas>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Assessment</th>
+            <th>Overall</th>
+            <th>Risk</th>
+            {% for domain in domain_names %}<th>{{ domain }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in comparison_rows %}
+            <tr>
+              {% with assessment=row.assessment %}
+              <td class="fw-semibold">{{ assessment.company.name }}</td>
+              <td>{{ assessment.risk_report.overall_score }}</td>
+              <td><span class="badge risk-{{ assessment.risk_report.risk_level }}">{{ assessment.risk_report.get_risk_level_display }}</span></td>
+              {% for score in row.scores %}
+                <td>{{ score }}</td>
+              {% endfor %}
+              {% endwith %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const compareLabels = {{ domain_labels|safe }};
+const compareDatasets = {{ chart_datasets|safe }}.map((dataset, index) => ({
+  ...dataset,
+  borderWidth: 2,
+  borderColor: ["#1d4ed8", "#0f766e", "#f97316"][index],
+  backgroundColor: ["rgba(29, 78, 216, 0.14)", "rgba(15, 118, 110, 0.14)", "rgba(249, 115, 22, 0.14)"][index]
+}));
+
+new Chart(document.getElementById("compareChart"), {
+  type: "bar",
+  data: { labels: compareLabels, datasets: compareDatasets },
+  options: { scales: { y: { min: 0, max: 100 } } }
+});
+</script>
+{% endblock %}

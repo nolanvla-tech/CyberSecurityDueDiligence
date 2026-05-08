@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Methodology | CyberDueDiligence{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow-dark">Scoring Model</p>
+    <h1>Methodology</h1>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm mb-4">
+      <div class="card-body">
+        <h2 class="h4 fw-bold">NIST CSF v2.0 Basis</h2>
+        <p class="text-muted">
+          The question bank is mapped to NIST Cybersecurity Framework v2.0 categories across access control, data protection, response, operations, third-party risk, and governance. The model is designed for M&A diligence, so it emphasizes evidence that can affect valuation, integration cost, regulatory exposure, and closing risk.
+        </p>
+        <p class="text-muted mb-0">
+          SOC 2 and HIPAA mappings are treated as diligence overlays. SOC 2 evidence can support governance, security operations, access, and vendor controls. Healthcare and pharma targets receive additional HIPAA and FDA 21 CFR Part 11 flags.
+        </p>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h4 fw-bold">Scoring Formula</h2>
+        <p class="text-muted">Answers are converted into numeric values: Yes = 1.0, Partial = 0.5, No = 0.0, and N/A is excluded.</p>
+        <p class="text-muted">Each domain score is the weighted average of answered question values multiplied by 100. The overall score is the weighted average of domain scores.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h2 class="h5 fw-bold">Risk Levels</h2>
+        <div class="risk-scale"><span class="badge risk-low">Low</span><strong>85-100</strong></div>
+        <div class="risk-scale"><span class="badge risk-medium">Medium</span><strong>70-84</strong></div>
+        <div class="risk-scale"><span class="badge risk-high">High</span><strong>50-69</strong></div>
+        <div class="risk-scale"><span class="badge risk-critical">Critical</span><strong>&lt;50</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

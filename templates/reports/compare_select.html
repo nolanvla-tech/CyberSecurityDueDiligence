@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Compare Assessments | CyberDueDiligence{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow-dark">Portfolio Analysis</p>
+    <h1>Compare Assessments</h1>
+  </div>
+</div>
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <form method="post">
+      {% csrf_token %}
+      <div class="list-group mb-4">
+        {% for assessment in assessments %}
+          <label class="list-group-item d-flex justify-content-between align-items-center">
+            <span>
+              <input class="form-check-input me-2" type="checkbox" name="assessments" value="{{ assessment.id }}">
+              <strong>{{ assessment.company.name }}</strong>
+              <span class="text-muted small">{{ assessment.created_at|date:"M d, Y" }}</span>
+            </span>
+            <span class="badge risk-{{ assessment.risk_report.risk_level }}">{{ assessment.risk_report.overall_score }} · {{ assessment.risk_report.get_risk_level_display }}</span>
+          </label>
+        {% empty %}
+          <div class="text-center text-muted py-4">Generate at least two reports before comparing assessments.</div>
+        {% endfor %}
+      </div>
+      <button class="btn btn-primary" type="submit" {% if assessments|length < 2 %}disabled{% endif %}>Compare Selected</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

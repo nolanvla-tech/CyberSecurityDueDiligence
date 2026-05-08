@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Assessment Wizard | CyberDueDiligence{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow-dark">{{ assessment.company.name }}</p>
+    <h1>{{ current_domain.name }}</h1>
+  </div>
+  <span class="badge bg-secondary">Step {{ current_index }} of {{ total_domains }}</span>
+</div>
+
+<div class="progress mb-4" role="progressbar" aria-label="Assessment progress" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: {{ progress }}%">{{ progress }}%</div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-3">
+    <div class="card border-0 shadow-sm sticky-lg-top wizard-nav">
+      <div class="card-body">
+        <h2 class="h6 fw-bold mb-3">Domains</h2>
+        <div class="list-group list-group-flush">
+          {% for domain in domains %}
+            <a class="list-group-item list-group-item-action {% if domain.id == current_domain.id %}active{% endif %}" href="{% url 'assessments:wizard_domain' assessment.id domain.id %}">
+              {{ domain.name }}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-9">
+    <form method="post">
+      {% csrf_token %}
+      <div class="card border-0 shadow-sm">
+        <div class="card-body">
+          <p class="text-muted">{{ current_domain.description }}</p>
+          {% for question, response in question_rows %}
+            <div class="question-block">
+              <div class="d-flex justify-content-between gap-3">
+                <div>
+                  <h3 class="h6 fw-semibold mb-1">{{ question.text }}</h3>
+                  <div class="small text-muted">{{ question.framework_reference }} · Weight {{ question.weight }}</div>
+                </div>
+              </div>
+              <div class="answer-grid mt-3">
+                {% for value, label in answer_choices %}
+                  <label class="answer-option">
+                    <input type="radio" name="answer_{{ question.id }}" value="{{ value }}" {% if response and response.answer == value %}checked{% endif %}>
+                    <span>{{ label }}</span>
+                  </label>
+                {% endfor %}
+              </div>
+              <label class="form-label small text-muted mt-3" for="notes_{{ question.id }}">Notes</label>
+              <textarea class="form-control" id="notes_{{ question.id }}" name="notes_{{ question.id }}" rows="2">{{ response.notes|default:"" }}</textarea>
+            </div>
+          {% endfor %}
+        </div>
+        <div class="card-footer bg-white d-flex flex-wrap justify-content-between gap-2">
+          <div>
+            {% if previous_domain %}
+              <a class="btn btn-outline-secondary" href="{% url 'assessments:wizard_domain' assessment.id previous_domain.id %}">Previous</a>
+            {% endif %}
+          </div>
+          <div class="d-flex gap-2">
+            {% if next_domain %}
+              <button class="btn btn-primary" type="submit">Save and Continue</button>
+            {% else %}
+              <button class="btn btn-primary" name="complete" value="1" type="submit">Generate Report</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

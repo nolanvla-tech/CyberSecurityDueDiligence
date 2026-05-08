@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Start Assessment | CyberDueDiligence{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow-dark">Assessment</p>
+    <h1>Start Assessment</h1>
+  </div>
+</div>
+<div class="card border-0 shadow-sm">
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <label class="form-label" for="{{ form.company.id_for_label }}">Company</label>
+      {{ form.company }}
+      {% for error in form.company.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+      <div class="mt-4">
+        <button class="btn btn-primary" type="submit">Create Draft</button>
+        <a class="btn btn-outline-secondary" href="{% url 'assessments:add_company' %}">Add Company</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

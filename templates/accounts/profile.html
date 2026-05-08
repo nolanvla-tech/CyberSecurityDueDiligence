@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Profile | CyberDueDiligence{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow-dark">Account</p>
+    <h1>Profile</h1>
+  </div>
+</div>
+<div class="card shadow-sm border-0">
+  <div class="card-body">
+    <p class="mb-1"><strong>Username:</strong> {{ user.username }}</p>
+    <p class="mb-1"><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+    <p class="mb-0"><strong>Name:</strong> {{ user.get_full_name|default:"Not provided" }}</p>
+  </div>
+</div>
+{% endblock %}
