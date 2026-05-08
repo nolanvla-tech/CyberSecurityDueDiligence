@@ -64,7 +64,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "cyberduediligence.wsgi.application"
 
-DATABASE_URL = config("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
+DEFAULT_DATABASE_URL = f"sqlite:///{BASE_DIR / 'db.sqlite3'}"
+DATABASE_URL = config("DATABASE_URL", default=DEFAULT_DATABASE_URL).strip()
+if not DATABASE_URL:
+    DATABASE_URL = DEFAULT_DATABASE_URL
+
 DATABASES = {
     "default": dj_database_url.parse(
         DATABASE_URL,

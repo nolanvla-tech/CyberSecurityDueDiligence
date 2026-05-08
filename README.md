@@ -73,7 +73,7 @@ For production, set:
 
 - `SECRET_KEY`
 - `DEBUG=False`
-- `DATABASE_URL`
+- `DATABASE_URL` to the Render PostgreSQL internal database URL
 - `ALLOWED_HOSTS`
 - `CSRF_TRUSTED_ORIGINS`
 
